@@ -13,10 +13,14 @@ set -ouex pipefail
 dnf5 -y copr enable scottames/ghostty
 dnf5 -y install ghostty
 
-### INSTAL Development Libraries
+### INSTALL Development Libraries
 dnf5 -y  group install c-development development-tools 
 dnf5 -y install llvm-devel clang
 
+### INSTALL ChatGPT Desktop
+wget https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm
+dnf5 -y install ./chatgpt.x86_64.rpm
+rm -rf ./chatgpt.x86_64.rpm
 
 ### Remove Ptyxis ###
 dnf5 -y remove ptyxis
